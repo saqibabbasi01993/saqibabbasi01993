@@ -72,6 +72,11 @@ I'm a full-time WordPress developer. I build custom sites, themes and plugins wi
 ![Google Sheets](https://img.shields.io/badge/Google%20Sheets-34A853?style=flat-square&logo=googlesheets&logoColor=white)
 ![QuickBooks](https://img.shields.io/badge/QuickBooks-2CA01C?style=flat-square&logo=quickbooks&logoColor=white)
 
+## 🆕 Latest updates
+
+<!-- LATEST:START -->
+<!-- LATEST:END -->
+
 ## 🔌 WordPress plugins
 
 ### 🎓 LearnDash
@@ -94,7 +99,7 @@ I'm a full-time WordPress developer. I build custom sites, themes and plugins wi
 
 | Plugin | Description | Version | Downloads |
 |---|---|---|---|
-| **Employee Verification & Document Authentication**<br>[GitHub](https://github.com/saqibabbasi01993/employee-verification-document-authentication) · [WordPress.org](https://wordpress.org/plugins/employee-verification-document-authentication/) | Complete HR document management \u2014 manage employees, issue QR-verified letters, and let anyone verify authenticity using simple shortcodes. | ![v](https://img.shields.io/wordpress/plugin/v/employee-verification-document-authentication?label=) | ![d](https://img.shields.io/wordpress/plugin/dt/employee-verification-document-authentication?label=) |
+| **Employee Verification & Document Authentication**<br>[GitHub](https://github.com/saqibabbasi01993/employee-verification-document-authentication) · [WordPress.org](https://wordpress.org/plugins/employee-verification-document-authentication/) | Complete HR document management — manage employees, issue QR-verified letters, and let anyone verify authenticity using simple shortcodes. | ![v](https://img.shields.io/wordpress/plugin/v/employee-verification-document-authentication?label=) | ![d](https://img.shields.io/wordpress/plugin/dt/employee-verification-document-authentication?label=) |
 
 ## 📊 GitHub stats
 
