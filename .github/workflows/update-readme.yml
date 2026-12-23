@@ -1,0 +1,111 @@
+name: Update profile README
+
+on:
+  schedule:
+    - cron: "17 * * * *"      # every hour
+  workflow_dispatch:          # manual "Run workflow" button
+  repository_dispatch:
+    types: [project-updated]  # instant updates
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-readme
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Rebuild latest updates
+        shell: python
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          import json, os, re, sys, urllib.error, urllib.request
+          from datetime import datetime
+          from pathlib import Path
+
+          START = "<!-- LATEST:START -->"
+          END = "<!-- LATEST:END -->"
+          LIMIT = 5         # how many projects to show
+          EXCLUDE = set()   # e.g. {"old-repo", "test-repo"}
+
+          owner, profile_repo = os.environ["GITHUB_REPOSITORY"].split("/")
+
+          def api(path):
+              req = urllib.request.Request(
+                  "https://api.github.com" + path,
+                  headers={
+                      "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                      "Accept": "application/vnd.github+json",
+                      "User-Agent": "profile-readme-updater",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  if e.code in (404, 409):   # no release / empty repo
+                      return None
+                  raise
+
+          def clean(text):
+              return re.sub(r"[\[\]<>|*_`]", "", text).strip()
+
+          readme = Path("README.md")
+          text = readme.read_text(encoding="utf-8")
+          if START not in text or END not in text:
+              sys.exit("Add the LATEST:START and LATEST:END markers to README.md")
+
+          # Reuse the plugin names from your tables
+          names = {
+              url.rstrip("/").lower(): name
+              for name, url in re.findall(
+                  r"\*\*([^*]+)\*\*<br>\[GitHub\]\(([^)]+)\)", text)
+          }
+
+          repos, page = [], 1
+          while True:
+              batch = api(f"/users/{owner}/repos?per_page=100&page={page}") or []
+              repos += batch
+              if len(batch) < 100:
+                  break
+              page += 1
+
+          items = []
+          for r in repos:
+              if (r["fork"] or r["archived"] or r["private"]
+                      or r["name"] == profile_repo or r["name"] in EXCLUDE):
+                  continue
+              path = f"/repos/{owner}/{r['name']}"
+              updated = r["pushed_at"] or r["created_at"]
+              release = api(path + "/releases/latest")
+              if release:
+                  detail = f"released [{clean(release['tag_name'])}]({release['html_url']})"
+                  updated = max(updated, release["published_at"])
+              else:
+                  commits = api(path + "/commits?per_page=1")
+                  lines = commits[0]["commit"]["message"].splitlines() if commits else []
+                  detail = clean(lines[0])[:90] if lines else "New project"
+              name = names.get(r["html_url"].lower(), r["name"])
+              date = datetime.strptime(updated[:10], "%Y-%m-%d").strftime("%d %b %Y")
+              items.append((updated,
+                  f"- **[{name}]({r['html_url']})**: {detail} · {date}"))
+
+          items.sort(reverse=True)
+          block = "\n".join([START, *[line for _, line in items[:LIMIT]], END])
+          before, rest = text.split(START, 1)
+          after = rest.split(END, 1)[1]
+          readme.write_text(before + block + after, encoding="utf-8")
+
+      - name: Commit if changed
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Update latest projects"
+          git push
