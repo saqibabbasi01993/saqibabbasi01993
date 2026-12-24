@@ -75,11 +75,11 @@ I'm a full-time WordPress developer. I build custom sites, themes and plugins wi
 ## 🆕 Latest updates
 
 <!-- LATEST:START -->
+- **[Quiz Answers Extender & Bulk Import for LearnDash](https://github.com/saqibabbasi01993/quiz-answers-extender-bulk-import-for-learndash)**: released [1.0.43](https://github.com/saqibabbasi01993/quiz-answers-extender-bulk-import-for-learndash/releases/tag/1.0.43) · 23 Dec 2026
+- **[Find & Remove Unused LearnDash Content](https://github.com/saqibabbasi01993/find-remove-unused-learndash-content)**: released [1.0.5](https://github.com/saqibabbasi01993/find-remove-unused-learndash-content/releases/tag/1.0.5) · 23 Dec 2026
+- **[EntryVault for Contact Form 7](https://github.com/saqibabbasi01993/entryvault-contact-form-7)**: released [1.4.5](https://github.com/saqibabbasi01993/entryvault-contact-form-7/releases/tag/1.4.5) · 23 Dec 2026
 - **[Employee Verification & Document Authentication](https://github.com/saqibabbasi01993/employee-verification-document-authentication)**: released [2.2.0](https://github.com/saqibabbasi01993/employee-verification-document-authentication/releases/tag/2.2.0) · 23 Dec 2026
-- **[Quiz Answers Extender & Bulk Import for LearnDash](https://github.com/saqibabbasi01993/quiz-answers-extender-bulk-import-for-learndash)**: released [1.0.42](https://github.com/saqibabbasi01993/quiz-answers-extender-bulk-import-for-learndash/releases/tag/1.0.42) · 22 Dec 2026
-- **[Find & Remove Unused LearnDash Content](https://github.com/saqibabbasi01993/find-remove-unused-learndash-content)**: released [1.0.4](https://github.com/saqibabbasi01993/find-remove-unused-learndash-content/releases/tag/1.0.4) · 17 Dec 2026
 - **[CourseVerify – Student Identity Checkpoints](https://github.com/saqibabbasi01993/courseverify-student-identity-checkpoints)**: released [1.0.1](https://github.com/saqibabbasi01993/courseverify-student-identity-checkpoints/releases/tag/1.0.1) · 17 Dec 2026
-- **[FormSync – Google Sheets Connector for Contact Form 7](https://github.com/saqibabbasi01993/formsync-google-sheets-connector-contact-form-7)**: released [1.2.2](https://github.com/saqibabbasi01993/formsync-google-sheets-connector-contact-form-7/releases/tag/1.2.2) · 16 Dec 2026
 <!-- LATEST:END -->
 
 ## 🔌 WordPress plugins
